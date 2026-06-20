@@ -18,7 +18,6 @@ export const Button = ({ label, onClick, variant = "primary", disabled }) => {
         cursor-pointer
       `;
       break;
-
     default:
       classes = `
         px-8 py-4
