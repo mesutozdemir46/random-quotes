@@ -13,8 +13,8 @@ export const quotes = [
   },
   {
     id: 3,
-    quote: "Next.js is very hard",
-    author: "Mesut Özdemir",
+    quote: "Success is not final, failure is not fatal.",
+    author: "Winston Churchill",
     likedBy: [],
   },
 ];

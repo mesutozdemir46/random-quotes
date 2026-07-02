@@ -1,6 +1,6 @@
 export function AuthorText({ children }) {
   return (
-    <p className="mb-8 text-right text-lg font-medium text-zinc-500">
+    <p className="mt-8 text-lg italic text-slate-500">
       — {children}
     </p>
   );
