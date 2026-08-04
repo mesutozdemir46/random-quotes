@@ -15,18 +15,21 @@ import { loadQuotes, saveQuotes } from "@/utils/storage";
 const QuotesContext = createContext(null);
 
 export function QuotesProvider({ children }) {
-const [quotes, setQuotes] = useState(() =>
-  loadQuotes(initialQuotes)
-);
+  const [quotes, setQuotes] = useState(() =>
+    loadQuotes(initialQuotes)
+  );
+
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  // Aktif alıntı
+  useEffect(() => {
+    saveQuotes(quotes);
+  }, [quotes]);
+
   const currentQuote = quotes[currentIndex];
 
-  // Aktif alıntı beğenilmiş mi?
-  const isLiked = currentQuote.likedBy.includes(userId);
+  const isLiked =
+    currentQuote?.likedBy?.includes(userId) ?? false;
 
-  // Beğenilen tüm alıntılar
   const likedQuotes = quotes.filter((quote) =>
     quote.likedBy.includes(userId)
   );
@@ -43,46 +46,42 @@ const [quotes, setQuotes] = useState(() =>
     );
   }
 
- function toggleLike(id) {
-  setQuotes((prevQuotes) =>
-    prevQuotes.map((quote) => {
-      if (quote.id !== id) return quote;
+  function toggleLike(id) {
+    setQuotes((prevQuotes) =>
+      prevQuotes.map((quote) => {
+        if (quote.id !== id) return quote;
 
-      const alreadyLiked = quote.likedBy.includes(userId);
+        const alreadyLiked = quote.likedBy.includes(userId);
 
-      return {
-        ...quote,
-        likedBy: alreadyLiked
-          ? quote.likedBy.filter((id) => id !== userId)
-          : [...quote.likedBy, userId],
-      };
-    })
+        return {
+          ...quote,
+          likedBy: alreadyLiked
+            ? quote.likedBy.filter((id) => id !== userId)
+            : [...quote.likedBy, userId],
+        };
+      })
+    );
+  }
+
+  const value = useMemo(
+    () => ({
+      quotes,
+      currentIndex,
+      currentQuote,
+      likedQuotes,
+      isLiked,
+      nextQuote,
+      previousQuote,
+      toggleLike,
+    }),
+    [
+      quotes,
+      currentIndex,
+      currentQuote,
+      likedQuotes,
+      isLiked,
+    ]
   );
-}
-
-useEffect(() => {
-  saveQuotes(quotes);
-}, [quotes]);
-
-const value = useMemo(
-  () => ({
-    quotes,
-    currentIndex,
-    currentQuote,
-    likedQuotes,
-    isLiked,
-    nextQuote,
-    previousQuote,
-    toggleLike,
-  }),
-  [
-    quotes,
-    currentIndex,
-    currentQuote,
-    likedQuotes,
-    isLiked,
-  ]
-);
 
   return (
     <QuotesContext.Provider value={value}>
