@@ -1,7 +1,6 @@
 "use client";
 
 import { useQuotes } from "@/app/context/QuotesContext";
-
 import { Navbar } from "@/components/Navbar";
 import { Card } from "@/components/Card";
 import { Button } from "@/components/Button";
@@ -19,55 +18,90 @@ export default function Home() {
     toggleLike,
   } = useQuotes();
 
+  if (!currentQuote) {
+    return (
+      <>
+        <Navbar />
+        <main className="flex min-h-screen items-center justify-center">
+          <p className="text-slate-500 dark:text-slate-400">
+            Loading quote...
+          </p>
+        </main>
+      </>
+    );
+  }
+
   return (
     <>
       <Navbar />
 
-<div className="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50 to-cyan-50 flex items-center justify-center">        <div className="w-full max-w-2xl">
+      <main className="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50 to-cyan-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 transition-colors duration-300">
+        <div className="mx-auto flex min-h-[calc(100vh-80px)] max-w-5xl items-center justify-center px-4 py-10">
 
-<Card liked={isLiked}>
-  <div className="p-10 mt-6">
-    {/* Like */}
-    <div className="text-center">
-    <Button
- variant={isLiked ? "like" : "primary"}
-    onClick={() => toggleLike(currentQuote.id)}
->
-  {isLiked ? "❤️ Liked" : "🤍 Like Quote"}
-</Button>
-    </div>
+          <Card className="max-w-3xl">
 
-    {/* Quote */}
-    <div className="flex flex-1 flex-col items-center justify-center">
-      <QuoteText>{currentQuote.quote}</QuoteText>
+            <div className="space-y-10">
 
-      <AuthorText>{currentQuote.author}</AuthorText>
-    </div>
+              <div className="flex justify-center">
 
-    {/* Navigation */}
-   <div className="mt-10 flex gap-4">
-  <Button
-    className="flex-1"
-    variant="secondary"
-    onClick={previousQuote}
-    disabled={currentIndex === 0}
-  >
-    ← Previous
-  </Button>
+                <Button
+                  variant={isLiked ? "like" : "primary"}
+                  aria-label={
+                    isLiked
+                      ? "Remove quote from favourites"
+                      : "Add quote to favourites"
+                  }
+                  onClick={() => toggleLike(currentQuote.id)}
+                >
+                  {isLiked ? "❤️ Liked" : "🤍 Like Quote"}
+                </Button>
 
-  <Button
-    className="flex-1"
-    variant="primary"
-    onClick={nextQuote}
-    disabled={currentIndex === quotes.length - 1}
-  >
-    Next →
-  </Button>
-</div>
-  </div>
-</Card>
+              </div>
+
+              <section className="space-y-8">
+
+                <QuoteText>
+                  {currentQuote.quote}
+                </QuoteText>
+
+                <AuthorText>
+                  {currentQuote.author}
+                </AuthorText>
+
+              </section>
+
+              <div className="flex flex-col gap-4 sm:flex-row">
+
+                <Button
+                  variant="secondary"
+                  className="flex-1"
+                  disabled={currentIndex === 0}
+                  onClick={previousQuote}
+                >
+                  ← Previous
+                </Button>
+
+                <Button
+                  variant="primary"
+                  className="flex-1"
+                  disabled={currentIndex === quotes.length - 1}
+                  onClick={nextQuote}
+                >
+                  Next →
+                </Button>
+
+              </div>
+
+              <div className="text-center text-sm text-slate-500 dark:text-slate-400">
+                Quote {currentIndex + 1} of {quotes.length}
+              </div>
+
+            </div>
+
+          </Card>
+
         </div>
-      </div>
+      </main>
     </>
   );
 }
